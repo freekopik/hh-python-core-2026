@@ -60,9 +60,7 @@ class Switchboard:
         active_call = ActiveCall(caller, receiver)
         
         if active_call.is_cross_border:
-            self.set_cross_border_calls_count(1)
-        
-        self.set_active_calls_count(1)
+            self.add_cross_border_calls_count(1)
             
         self._active_calls.append(active_call)
         
@@ -85,15 +83,12 @@ class Switchboard:
 
         
     def get_active_calls_count(self) -> int:
-        return self._active_calls_count
-
-    def set_active_calls_count(self, n: int) -> None:
-        self._active_calls_count += n
+        return len(self._active_calls)
         
     def get_cross_border_calls_count(self) -> int:
         return self._cross_border_calls_count
     
-    def set_cross_border_calls_count(self, n: int) -> None:
+    def add_cross_border_calls_count(self, n: int) -> None:
         self._cross_border_calls_count += n
     
     @staticmethod

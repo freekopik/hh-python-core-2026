@@ -103,27 +103,19 @@ def test_is_foreign_number() -> None:
 
 def test_create_new_user_invalid_phone_raises_error() -> None:
     switchboard = Switchboard()
-    invalid_phone = "123" \
+    invalid_phone = "123" 
     
     with pytest.raises(ValueError) as excinfo:
         switchboard.create_new_user(id="1", name="Test", phone=invalid_phone)
     
     assert f"Ошибка при создании пользователя. Невалидный номер: {invalid_phone}" in str(excinfo.value)
-    
-def test_set_active_calls_count() -> None:
-    switchboard = Switchboard()
-    
-    switchboard.set_active_calls_count(3)
-    assert switchboard.get_active_calls_count() == 3
-    
-    switchboard.set_active_calls_count(5)
-    assert switchboard.get_active_calls_count() == 8
 
 def test_set_cross_border_calls_count() -> None:
     switchboard = Switchboard()
     
-    switchboard.set_cross_border_calls_count(3)
+    switchboard.add_cross_border_calls_count(3)
     assert switchboard.get_cross_border_calls_count() == 3
     
-    switchboard.set_cross_border_calls_count(5)
+    switchboard.add_cross_border_calls_count(5)
     assert switchboard.get_cross_border_calls_count() == 8
+    
