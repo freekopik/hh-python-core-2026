@@ -33,7 +33,6 @@ class ActiveCall:
 class Switchboard:
     def __init__(self) -> None:
         self._active_calls: list[ActiveCall] = []
-        self._active_calls_count = 0
         self._cross_border_calls_count = 0
 
     def register_call(self, raw_call: str) -> ActiveCall:
@@ -105,4 +104,4 @@ class Switchboard:
             return int(id)
         except ValueError:
             raise ValueError(f"Не удалось преобразовать '{id}' в ID")
-        
+               

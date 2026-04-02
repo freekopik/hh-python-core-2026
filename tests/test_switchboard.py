@@ -118,4 +118,4 @@ def test_set_cross_border_calls_count() -> None:
     
     switchboard.add_cross_border_calls_count(5)
     assert switchboard.get_cross_border_calls_count() == 8
-    
+
